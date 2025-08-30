@@ -1,0 +1,17 @@
+import { ValidationPipe } from '@nestjs/common';
+import { NestFactory } from '@nestjs/core';
+import { AppModule } from './app.module';
+
+async function bootstrap() {
+  try {
+    const app = await NestFactory.create(AppModule);
+    app.enableCors();
+    app.useGlobalPipes(new ValidationPipe({ whitelist: true }));
+    await app.listen(process.env.PORT || 5000);
+    console.log(`🚀 App is running`);
+  } catch (err) {
+    console.error('❌ App failed to start:', err);
+  }
+}
+bootstrap();
+ 
